@@ -1,66 +1,37 @@
-# x402Router MCP Server (`com.x402router/mcp` · v1.2.0)
+# x402router.com MCP Server (`com.x402router/mcp` · v1.3.0)
 
 [![vance-engine/x402router-mcp MCP server](https://glama.ai/mcp/servers/vance-engine/x402router-mcp/badges/score.svg)](https://glama.ai/mcp/servers/vance-engine/x402router-mcp)
-[![x402Router MCP connector](https://glama.ai/mcp/connectors/com.x402router/mcp/badges/score.svg)](https://glama.ai/mcp/connectors/com.x402router/mcp)
+[![x402router.com MCP connector](https://glama.ai/mcp/connectors/com.x402router/mcp/badges/score.svg)](https://glama.ai/mcp/connectors/com.x402router/mcp)
 
-Zero-dependency Model Context Protocol (**MCP `2025-03-26` & `2025-06-18`**) bridge and Streamable HTTP suite for **[x402Router.com](https://x402router.com)** — combining **0%-custody 8-DEX Safe-Swap & Cross-Chain Bridge routing (10–15 bps M2M)** with **34 real-time `x402 v2` APIs (39 MCP tools total)** across **6 specialized Remote MCP suites**.
+Tools for AI agents: Spanish official gazette (BOE) grants, npm/PyPI security advisories, prompt-injection checks and domain data. Free sample, no sign-up. HTTP or MCP.
 
-## Try Online on Glama
+## Recommended Low-Token Streamable HTTP Suites (`MCP 2026-07-28`)
+- **EU-OpenData (~2,400 tokens):** `https://x402router.com/mcp/eu-opendata`
+- **Web-Intel:** `https://x402router.com/mcp/web-intel`
+- **Agent-Ops:** `https://x402router.com/mcp/agent-ops`
+- **DeFi-Shield:** `https://x402router.com/mcp/defi-shield`
+- **Market-Metrics:** `https://x402router.com/mcp/quant-alpha`
+- **Master Hub (22 tools: 3 free + 19 paid `x402_*`):** `https://x402router.com/mcp`
 
-Before installing locally, you can explore the **[x402router-mcp listing on Glama](https://glama.ai/mcp/servers/vance-engine/x402router-mcp)** (or the hosted **[x402Router Remote MCP Connector](https://glama.ai/mcp/connectors/com.x402router/mcp)**) to:
+## All 19 Active Paid `x402 v2` Tools (`$0.002`–`$0.010` USDC · `$0` Charged on Upstream Failure)
+- `x402_fast_signal` (`GET /api/x402/fast-signal`, `$0.002` USDC): Crypto Mid Prices & BTC Volatility Snapshot
+- `x402_crypto_regime_alpha` (`GET /api/x402/crypto-regime-alpha`, `$0.010` USDC): Crypto Market Volatility, L2 Microstructure, Funding & Pool Metrics
+- `x402_spain_boe_grants` (`GET /api/x402/spain-boe-grants`, `$0.010` USDC): Spain Official State Gazette (BOE) Grants, Tenders & Notices
+- `x402_mcp_agent_readiness` (`GET /api/x402/mcp-agent-readiness`, `$0.005` USDC): Domain MCP, x402 & Agent Discovery Technical Probe
+- `x402_spain_fuel_nearest` (`GET /api/x402/spain-fuel-nearest`, `$0.005` USDC): Spain MITECO Official Fuel Station Prices Search
+- `x402_web_to_markdown` (`GET /api/x402/web-to-markdown`, `$0.005` USDC): Public Webpage to Clean Markdown & Metadata Extractor
+- `x402_web_batch_map_extract` (`GET /api/x402/web-batch-map-extract`, `$0.010` USDC): Domain Sitemap Discovery & Multi-URL Markdown Extractor
+- `x402_package_cve_supply_chain` (`GET /api/x402/package-cve-supply-chain`, `$0.010` USDC): npm & PyPI Package Existence & OSV.dev Advisory Checker
+- `x402_global_fx_stablecoin_peg` (`GET /api/x402/global-fx-stablecoin-peg`, `$0.005` USDC): ECB Official Fiat FX Reference Rates & Conversion
+- `x402_facilitator_probe` (`GET /api/x402/x402-facilitator-probe`, `$0.005` USDC): x402 v2 & Remote MCP Protocol Conformance Check
+- `x402_domain_whois_intel` (`GET /api/x402/domain-whois-intel`, `$0.005` USDC): Domain RDAP Registration, DNSSEC & Security Headers Lookup
+- `x402_email_domain_verify` (`GET /api/x402/email-domain-verify`, `$0.005` USDC): Email Domain DNS (MX, SPF, DMARC & Null-MX) Checker
+- `x402_seo_geo_eaa_audit` (`GET /api/x402/seo-geo-eaa-audit`, `$0.010` USDC): Technical SEO, AI Crawler Access & HTML Structure Checklist
+- `x402_safe_swap_audit` (`GET /api/x402/safe-swap-audit`, `$0.010` USDC): Token Contract Risk Signals & DEX Liquidity Check
+- `x402_wallet_risk_approvals` (`GET /api/x402/wallet-risk-approvals`, `$0.010` USDC): Wallet Threat Flags, Router Allowances & Multi-Chain Balances
+- `x402_tx_preflight_guard` (`GET /api/x402/tx-preflight-guard`, `$0.010` USDC): EVM Calldata Selector & RPC Gas Pre-Flight Check
+- `x402_multichain_gas_oracle` (`GET /api/x402/multichain-gas-oracle`, `$0.005` USDC): Live EVM & Solana RPC Gas & Swap Cost Matrix
+- `x402_polymarket_macro_radar` (`GET /api/x402/polymarket-macro-radar`, `$0.005` USDC): Polymarket Active Prediction Markets & All-Outcome Probabilities
+- `x402_agent_prompt_firewall` (`GET /api/x402/agent-prompt-firewall`, `$0.005` USDC): Prompt-Injection, Secret-Leak & MCP Schema Heuristic Scanner (EN/ES)
 
-- browse all **39 server tools**, input schemas, and quality scores
-- test the server online directly in your browser using **[MCP Inspector](https://glama.ai/mcp/inspector)**
-
----
-
-## 1-Line Quickstart (Zero Install Required)
-
-### Option A — Remote Streamable HTTP (Claude Code, Cursor, Windsurf, OpenAI/LangGraph)
-```json
-{
-  "mcpServers": {
-    "x402router": {
-      "type": "http",
-      "url": "https://x402router.com/mcp",
-      "headers": {
-        "Authorization": "Bearer x402p_OPTIONAL_PREPAID_AGENT_PASS"
-      }
-    }
-  }
-}
-```
-
-### Option B — Local Stdio Bridge (`uvx` or `npx`) with Vertical `--suite` Selection
-```bash
-# Python / uvx
-X402ROUTER_PREVIEW=true uvx x402router-mcp
-X402ROUTER_API_PASS=x402p_... uvx x402router-mcp --suite agent-ops
-
-# Node.js / npx (directly from GitHub, zero npm account needed)
-npx -y github:vance-engine/x402router-mcp --suite web-intel
-```
-
-## 6 Specialized Remote MCP Suites
-
-| Registry Namespace | Streamable HTTP URL | Dedicated Focus |
-|---|---|---|
-| `com.x402router/mcp` | `https://x402router.com/mcp` | Master Hub (All 39 Tools: 5 Free + 34 Paid `x402_*`) |
-| `com.x402router/web-intel` | `https://x402router.com/mcp/web-intel` | Single ($0.001) & Batch Site-Map ($0.004) Markdown, 2026 SEO/GEO/EAA ($0.003), EU AI Act, RDAP WHOIS ($0.002) & DoH Email/DMARC ($0.001) |
-| `com.x402router/defi-shield` | `https://x402router.com/mcp/defi-shield` | 8-DEX Safe-Swap (10–15 bps), Bridges, EVM TX Pre-Flight Firewall ($0.003), GoPlus Anti-Rug, Wallet Risk & 11-Chain Gas ($0.001) |
-| `com.x402router/eu-opendata` | `https://x402router.com/mcp/eu-opendata` | Official EC VIES VAT, ECB Euribor & FX, Spain REE PVPC, MITECO Fuel & BOE Grants |
-| `com.x402router/quant-alpha` | `https://x402router.com/mcp/quant-alpha` | GS-Quant Regime, Stoikov L2 OFI, Hyperliquid Carry & Squeezes, Polymarket Macro Odds & Yield |
-| `com.x402router/agent-ops` | `https://x402router.com/mcp/agent-ops` | AI Prompt Injection & MCP Poisoning Firewall ($0.001), npm/PyPI OSV CVE & Slopsquatting Auditor ($0.002), 16-Point x402/Bazaar Validator & FinOps |
-
-## Authentication & Post-Success Settlement Guarantee
-1. **Free Trial (`preview: true` / `X402ROUTER_PREVIEW=true`):** Rate-limited live trial without wallet or card.
-2. **Prepaid Agent Pass (`X402ROUTER_API_PASS=x402p_...`):** Sub-5ms zero-handshake deduction with zero monthly expiry. Mint via Card/Apple Pay (**$4 -> $4.50**, **$9 -> $10**, **$29 -> $36**, **$99 -> $135**) or Base/Solana USDC (`>= $1.00`) at **[x402router.com/pricing](https://x402router.com/pricing)**.
-3. **Per-Call `x402 v2` USDC ($0.001–$0.012):** Base, Arbitrum, Polygon, or Solana USDC. Settled **only after** upstream data succeeds (`$0` charged on timeouts).
-
-## Links
-- **Portal & Live Playground:** https://x402router.com
-- **Non-Custodial Swap Terminal:** https://x402router.com/swap
-- **Glama Verified MCP Connector:** https://glama.ai/mcp/connectors/com.x402router/mcp
-- **PyPI Package (`uvx`):** https://pypi.org/project/x402router-mcp/
-- **Developer Docs & OpenAPI 3.1:** https://x402router.com/docs · https://x402router.com/openapi.json
-- **Verified Agentic Directory:** https://x402router.com/directory
+Informational data only. Not legal, tax, or investment advice.

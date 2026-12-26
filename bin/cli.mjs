@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
- * x402router-mcp v1.2.0 — Zero-dependency MCP stdio <-> Streamable HTTP bridge for https://x402router.com
- * Supports all 6 vertical MCP suites (--suite all|web-intel|defi-shield|eu-opendata|quant-alpha|agent-ops)
- * and Zero-Handshake Prepaid Bearer Passes (X402ROUTER_API_PASS=x402p_...).
+ * x402router-mcp v1.3.0 — Zero-dependency MCP stdio <-> Streamable HTTP bridge for https://x402router.com
+ * Supports all 6 vertical MCP suites (--suite all|eu-opendata|web-intel|agent-ops|defi-shield|quant-alpha),
+ * Prepaid Bearer Passes (X402ROUTER_API_PASS=x402p_...), and x402 v2 EIP-3009 signatures.
  */
 import readline from "node:readline";
 
@@ -23,39 +23,35 @@ const ENDPOINT = (process.env.X402ROUTER_URL || DEFAULT_SUITE_URL).trim();
 const DEFAULT_API_PASS = (process.env.X402ROUTER_API_PASS || process.env.X402_API_KEY || "").trim();
 const DEFAULT_PREVIEW = ["1", "true", "yes"].includes(String(process.env.X402ROUTER_PREVIEW || "").toLowerCase());
 const DEFAULT_PAY_SIG = (process.env.X402ROUTER_PAYMENT_SIGNATURE || "").trim();
-const DEFAULT_PAY_TX = (process.env.X402ROUTER_PAYMENT_TX_HASH || "").trim();
 const DEFAULT_PAY_CHAIN = (process.env.X402ROUTER_PAYMENT_CHAIN || "").trim();
-const DEFAULT_REF_WALLET = (process.env.X402ROUTER_REFERRER_WALLET || "").trim();
 
 if (process.argv.includes("--version") || process.argv.includes("-v")) {
-  process.stdout.write("x402router-mcp 1.2.0\n");
+  process.stdout.write("x402router-mcp 1.3.0\n");
   process.exit(0);
 }
 
 if (process.argv.includes("--help") || process.argv.includes("-h")) {
   process.stdout.write(
     [
-      "x402router-mcp v1.2.0 — Model Context Protocol server for https://x402router.com",
+      "x402router-mcp v1.3.0 — Model Context Protocol server for https://x402router.com",
       "",
-      "Usage (stdio MCP server for Claude Desktop, Claude Code, Cursor, Windsurf, LangGraph):",
-      "  npx -y github:vance-engine/x402router-mcp",
+      "Usage (stdio MCP server for Claude Desktop, Claude Code, Cursor, Windsurf, VS Code, LangGraph):",
+      "  npx -y github:vance-engine/x402router-mcp --suite eu-opendata",
       "  npx -y github:vance-engine/x402router-mcp --suite agent-ops",
-      "  uvx x402router-mcp --suite web-intel",
+      "  npx -y github:vance-engine/x402router-mcp",
       "",
-      "Available --suite options:",
-      "  all          Master Hub (39 tools: 8-DEX Safe-Swap + all 34 x402 APIs)",
-      "  web-intel    Single & Batch Web-to-Markdown, 2026 SEO/GEO/EAA, EU AI Act, RDAP WHOIS & Email/DMARC",
-      "  defi-shield  8-DEX Safe-Swap, Bridges, EVM Pre-Flight Firewall, Anti-Rug, Wallet Risk & 11-Chain Gas",
-      "  eu-opendata  Official EC VIES VAT, ECB Euribor/FX, Spain PVPC Energy, MITECO Fuel & BOE",
-      "  quant-alpha  GS-Quant Regime, Stoikov L2 OFI, Hyperliquid Carry/Squeezes, Polymarket Macro Odds & Yield",
-      "  agent-ops    AI Prompt & MCP Poisoning Firewall, Package OSV CVE Auditor, 16-Point x402 Validator & FinOps",
+      "Available --suite options (MCP 2026-07-28):",
+      "  eu-opendata  Recommended (~2,400 tokens): Spain BOE grants/tenders, MITECO fuel, ECB FX & email DNS",
+      "  web-intel    Recommended: Web-to-Markdown, sitemap batch extract, EN/ES prompt scan, RDAP, DNS & SEO",
+      "  agent-ops    Recommended: npm/PyPI OSV.dev CVE & package check, EN/ES prompt & MCP scan, EVM pre-flight & x402",
+      "  defi-shield  Non-custodial DEX/bridge quotes & calldata, EVM pre-flight, GoPlus token/wallet checks & RPC gas",
+      "  quant-alpha  BTC/ETH/SOL/HYPE mids, EWMA volatility, L2 orderbook, Hyperliquid funding, Polymarket odds & FX",
+      "  all          Master Hub (22 tools: 19 fail-closed paid x402 v2 APIs + 3 free Safe-Swap/catalog tools)",
       "",
       "Optional environment variables:",
-      "  X402ROUTER_API_PASS=x402p_...        Zero-handshake Prepaid Bearer Pass (mint at https://x402router.com/pricing)",
-      "  X402ROUTER_PREVIEW=true              Auto-enable free rate-limited live previews on x402_* tools",
-      "  X402ROUTER_PAYMENT_SIGNATURE=...     Base64 x402 v2 EIP-3009 payment payload",
-      "  X402ROUTER_PAYMENT_TX_HASH=0x...     Confirmed USDC transfer tx hash (Base/Arb/Polygon/Solana)",
-      "  X402ROUTER_REFERRER_WALLET=0x...     Partner wallet for 20% affiliate rebate attribution",
+      "  X402ROUTER_API_PASS=x402p_...        Prepaid Bearer Pass (mint atomically via POST https://x402router.com/api/x402/passes/mint)",
+      "  X402ROUTER_PREVIEW=true              Auto-enable free truncated live sample previews (15/hour/IP) on x402_* tools",
+      "  X402ROUTER_PAYMENT_SIGNATURE=...     Base64 x402 v2 EIP-3009 payment payload (Base, Polygon, Arbitrum USDC)",
       "  X402ROUTER_URL=https://x402router.com/mcp",
       "",
     ].join("\n")
@@ -68,12 +64,11 @@ function enrichRpcMessage(msg) {
   const params = { ...(msg.params || {}) };
   const toolName = String(params.name || "");
   const args = { ...(params.arguments || {}) };
-  if (toolName.startsWith("x402_") || toolName.startsWith("preview_")) {
+  if (toolName.startsWith("x402_")) {
     if (DEFAULT_API_PASS && !args.apiPass) args.apiPass = DEFAULT_API_PASS;
     if (DEFAULT_PAY_SIG && !args.paymentSignature) args.paymentSignature = DEFAULT_PAY_SIG;
-    if (DEFAULT_PAY_TX && !args.paymentTxHash) args.paymentTxHash = DEFAULT_PAY_TX;
     if (DEFAULT_PAY_CHAIN && !args.paymentChain) args.paymentChain = DEFAULT_PAY_CHAIN;
-    if (DEFAULT_PREVIEW && args.preview === undefined && !args.apiPass && !args.paymentSignature && !args.paymentTxHash) {
+    if (DEFAULT_PREVIEW && args.preview === undefined && !args.apiPass && !args.paymentSignature) {
       args.preview = true;
     }
   }
@@ -101,13 +96,11 @@ async function handleLine(line) {
   const headers = {
     "Content-Type": "application/json",
     Accept: "application/json",
-    "User-Agent": `x402router-mcp-stdio/1.2.0 (${SUITE})`,
+    "User-Agent": `x402router-mcp-stdio/1.3.0 (${SUITE})`,
   };
   if (DEFAULT_API_PASS) headers.Authorization = `Bearer ${DEFAULT_API_PASS}`;
   if (DEFAULT_PAY_SIG) headers["PAYMENT-SIGNATURE"] = DEFAULT_PAY_SIG;
-  if (DEFAULT_PAY_TX) headers["X-PAYMENT-TX-HASH"] = DEFAULT_PAY_TX;
   if (DEFAULT_PAY_CHAIN) headers["X-PAYMENT-CHAIN"] = DEFAULT_PAY_CHAIN;
-  if (DEFAULT_REF_WALLET) headers["X-Referrer-Wallet"] = DEFAULT_REF_WALLET;
 
   try {
     const resp = await fetch(ENDPOINT, {
@@ -128,7 +121,7 @@ async function handleLine(line) {
       JSON.stringify({
         jsonrpc: "2.0",
         id,
-        error: { code: -32603, message: `x402Router upstream unreachable: ${err?.message || "network_error"}` },
+        error: { code: -32603, message: `x402router.com upstream unreachable: ${err?.message || "network_error"}` },
       }) + "\n"
     );
   }

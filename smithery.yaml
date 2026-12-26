@@ -6,29 +6,25 @@ startCommand:
     properties:
       suite:
         type: string
-        default: all
-        description: Optional vertical MCP suite (all, web-intel, defi-shield, eu-opendata, quant-alpha, agent-ops).
+        default: eu-opendata
+        description: Focused MCP suite (eu-opendata, web-intel, agent-ops, defi-shield, quant-alpha, or all).
       apiPass:
         type: string
-        description: Optional zero-handshake Prepaid Bearer Pass (x402p_... from https://x402router.com/pricing).
+        description: Optional Prepaid Bearer Pass (x402p_... minted atomically via POST https://x402router.com/api/x402/passes/mint).
       preview:
         type: boolean
         default: true
-        description: Automatically request free rate-limited live previews on paid x402_* tools when no Bearer Pass or USDC payment header is configured.
-      paymentTxHash:
-        type: string
-        description: Optional confirmed USDC transfer tx hash (Base, Arbitrum, Polygon, or Solana) for paid x402 tools.
+        description: Request free truncated live sample previews (15/hour/IP) on paid x402_* tools when no Bearer Pass or EIP-3009 signature is provided.
       paymentSignature:
         type: string
-        description: Optional Base64 x402 v2 EIP-3009 PaymentPayload.
+        description: Optional Base64 x402 v2 EIP-3009 PaymentPayload (Base, Polygon, or Arbitrum USDC).
   commandFunction: |-
     (config) => ({
       command: 'node',
-      args: config && config.suite ? ['bin/cli.mjs', '--suite', config.suite] : ['bin/cli.mjs'],
+      args: config && config.suite ? ['bin/cli.mjs', '--suite', config.suite] : ['bin/cli.mjs', '--suite', 'eu-opendata'],
       env: {
         X402ROUTER_PREVIEW: config && config.preview === false ? 'false' : 'true',
         ...(config && config.apiPass ? { X402ROUTER_API_PASS: config.apiPass } : {}),
-        ...(config && config.paymentTxHash ? { X402ROUTER_PAYMENT_TX_HASH: config.paymentTxHash } : {}),
         ...(config && config.paymentSignature ? { X402ROUTER_PAYMENT_SIGNATURE: config.paymentSignature } : {})
       }
     })
