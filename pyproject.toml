@@ -16,7 +16,7 @@ dependencies = []
 [project.urls]
 Homepage = "https://x402router.com"
 Documentation = "https://x402router.com/docs"
-Repository = "https://github.com/vance-engine/x402router-mcp"
+Repository = "https://github.com/matvans-tech/x402router-mcp"
 
 [project.scripts]
 x402router-mcp = "x402router_mcp.cli:main"
