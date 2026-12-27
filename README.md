@@ -1,6 +1,8 @@
 # x402router.com MCP Server (`com.x402router/mcp` · v1.3.0)
 
+[![vance-engine/x402router-mcp MCP server](https://glama.ai/mcp/servers/vance-engine/x402router-mcp/badges/score.svg)](https://glama.ai/mcp/servers/vance-engine/x402router-mcp)
 [![x402router.com MCP connector](https://glama.ai/mcp/connectors/com.x402router/mcp/badges/score.svg)](https://glama.ai/mcp/connectors/com.x402router/mcp)
+[![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/matvans-tech/x402router-mcp)
 
 Tools for AI agents: Spanish official gazette (BOE) grants, npm/PyPI security advisories, prompt-injection checks and domain data. Free sample, no sign-up. HTTP or MCP.
 
