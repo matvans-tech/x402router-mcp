@@ -2,6 +2,8 @@
 
 [![matvans-tech/x402router-mcp MCP server](https://glama.ai/mcp/servers/matvans-tech/x402router-mcp/badges/score.svg)](https://glama.ai/mcp/servers/matvans-tech/x402router-mcp)
 [![x402router.com MCP connector](https://glama.ai/mcp/connectors/com.x402router/mcp/badges/score.svg)](https://glama.ai/mcp/connectors/com.x402router/mcp)
+[![x402router.com on x402-list](https://x402-list.com/badge/x402router.svg)](https://x402-list.com/services/x402router?utm_source=badge&utm_medium=referral&utm_campaign=embed)
+[![x402router.com uptime on x402-list](https://x402-list.com/badge/x402router.svg?data=uptime)](https://x402-list.com/services/x402router?utm_source=badge&utm_medium=referral&utm_campaign=embed)
 [![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/matvans-tech/x402router-mcp)
 
 Tools for AI agents: Spanish official gazette (BOE) grants, npm/PyPI security advisories, prompt-injection checks and domain data. Free sample, no sign-up. HTTP or MCP.
