@@ -32,7 +32,7 @@ Tools for AI agents: Spanish official gazette (BOE) grants, npm/PyPI security ad
 - `x402_seo_geo_eaa_audit` (`GET /api/x402/seo-geo-eaa-audit`, `$0.010` USDC): Technical SEO, AI Crawler Access & HTML Structure Checklist
 - `x402_safe_swap_audit` (`GET /api/x402/safe-swap-audit`, `$0.010` USDC): Token Contract Risk Signals & DEX Liquidity Check
 - `x402_wallet_risk_approvals` (`GET /api/x402/wallet-risk-approvals`, `$0.010` USDC): Wallet Threat Flags, Router Allowances & Multi-Chain Balances
-- `x402_tx_preflight_guard` (`GET /api/x402/tx-preflight-guard`, `$0.010` USDC): EVM Calldata Selector & RPC Gas Pre-Flight Check
+- `x402_tx_preflight_guard` (`GET /api/x402/tx-preflight-guard`, `$0.010` USDC): Multi-Tier EVM & Solana Pre-Flight Simulation, Policy Guard & Signed Attestation
 - `x402_multichain_gas_oracle` (`GET /api/x402/multichain-gas-oracle`, `$0.005` USDC): Live EVM & Solana RPC Gas & Swap Cost Matrix
 - `x402_polymarket_macro_radar` (`GET /api/x402/polymarket-macro-radar`, `$0.005` USDC): Polymarket Active Prediction Markets & All-Outcome Probabilities
 - `x402_agent_prompt_firewall` (`GET /api/x402/agent-prompt-firewall`, `$0.005` USDC): Prompt-Injection, Secret-Leak & MCP Schema Heuristic Scanner (EN/ES)
