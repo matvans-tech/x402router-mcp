@@ -1,8 +1,8 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.x402router/mcp",
-  "title": "x402router.com — 19 Paid x402 v2 APIs & 6 Remote MCP Suites",
-  "description": "19 fail-closed x402 v2 APIs (BOE, OSV CVE, prompt scan, DNS, FX) & non-custodial swap quotes.",
+  "title": "x402router.com — 21 Paid x402 v2 APIs & 6 Remote MCP Suites",
+  "description": "21 fail-closed x402 v2 APIs (BOE, OSV CVE, prompt scan, DNS, FX) & non-custodial swap quotes.",
   "version": "1.3.0",
   "websiteUrl": "https://x402router.com",
   "repository": {
